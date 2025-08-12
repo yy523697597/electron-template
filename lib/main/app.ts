@@ -1,8 +1,9 @@
-import { BrowserWindow, shell, app, protocol, net } from 'electron'
+import { app, BrowserWindow, net, protocol, shell } from 'electron'
 import { join } from 'path'
+import { pathToFileURL } from 'url'
+
 import { registerWindowIPC } from '@/lib/window/ipcEvents'
 import appIcon from '@/resources/build/icon.png?asset'
-import { pathToFileURL } from 'url'
 
 export function createAppWindow(): void {
   // Register custom protocol for resources
@@ -22,8 +23,8 @@ export function createAppWindow(): void {
     resizable: false,
     webPreferences: {
       preload: join(__dirname, '../preload/preload.js'),
-      sandbox: false,
-    },
+      sandbox: false
+    }
   })
 
   // Register IPC events for the main window.
@@ -33,7 +34,7 @@ export function createAppWindow(): void {
     mainWindow.show()
   })
 
-  mainWindow.webContents.setWindowOpenHandler((details) => {
+  mainWindow.webContents.setWindowOpenHandler(details => {
     shell.openExternal(details.url)
     return { action: 'deny' }
   })
@@ -49,7 +50,7 @@ export function createAppWindow(): void {
 
 // Register custom protocol for assets
 function registerResourcesProtocol() {
-  protocol.handle('res', async (request) => {
+  protocol.handle('res', async request => {
     try {
       const url = new URL(request.url)
       // Combine hostname and pathname to get the full path

@@ -1,5 +1,8 @@
+import { isFunction } from 'lodash'
 import { useEffect, useRef } from 'react'
+
 import { useWindowContext } from '@/lib/window'
+
 import { useTitlebarContext } from './TitlebarContext'
 
 /**
@@ -14,7 +17,9 @@ const TitlebarMenu = () => {
 
   return (
     <div className="window-titlebar-menu">
-      {menuItems?.map((menu, index) => <TitlebarMenuItem key={index} menu={menu} index={index} />)}
+      {menuItems?.map((menu, index) => (
+        <TitlebarMenuItem key={index} menu={menu} index={index} />
+      ))}
     </div>
   )
 }
@@ -26,7 +31,13 @@ const TitlebarMenu = () => {
  * @param menu - The menu configuration
  * @param index - The index of the menu item
  */
-const TitlebarMenuItem = ({ menu, index }: { menu: TitlebarMenu; index: number }) => {
+const TitlebarMenuItem = ({
+  menu,
+  index
+}: {
+  menu: TitlebarMenu
+  index: number
+}) => {
   const { activeMenuIndex, setActiveMenuIndex } = useTitlebarContext()
   const menuItemRef = useRef<HTMLDivElement | null>(null)
 
@@ -81,9 +92,9 @@ const TitlebarMenuItem = ({ menu, index }: { menu: TitlebarMenu; index: number }
     <div className="titlebar-menuItem" ref={menuItemRef}>
       <div
         className="menuItem-label"
-        onClick={(e) => togglePopup(e)}
+        onClick={e => togglePopup(e)}
         onMouseOver={handleMouseOver}
-        onMouseDown={(e) => e.preventDefault()}
+        onMouseDown={e => e.preventDefault()}
       >
         {menu.name}
       </div>
@@ -119,14 +130,17 @@ const TitlebarMenuPopupItem = ({ item }: { item: TitlebarMenuItem }) => {
 
   function handleAction() {
     // Check if the item has a valid action callback
-    if (typeof item.actionCallback === 'function') {
-      item.actionCallback()
+    if (isFunction(item.actionCallback)) {
+      item.actionCallback!()
       setActiveMenuIndex(null)
       return
     }
 
     // Invoke the action with the provided parameters
-    window.api.invoke(item.action!, ...(item.actionParams ? item.actionParams : []))
+    window.api.invoke(
+      item.action!,
+      ...(item.actionParams ? item.actionParams : [])
+    )
     setActiveMenuIndex(null)
   }
 
@@ -137,7 +151,9 @@ const TitlebarMenuPopupItem = ({ item }: { item: TitlebarMenuItem }) => {
   return (
     <div className="menuItem-popupItem" onClick={handleAction}>
       <div>{item.name}</div>
-      {item.shortcut && <div className="menuItem-shortcut">{item.shortcut}</div>}
+      {item.shortcut && (
+        <div className="menuItem-shortcut">{item.shortcut}</div>
+      )}
     </div>
   )
 }
@@ -156,4 +172,9 @@ interface TitlebarMenu {
   items: TitlebarMenuItem[]
 }
 
-export { TitlebarMenu, TitlebarMenuItem, TitlebarMenuPopup, TitlebarMenuPopupItem }
+export {
+  TitlebarMenu,
+  TitlebarMenuItem,
+  TitlebarMenuPopup,
+  TitlebarMenuPopupItem
+}

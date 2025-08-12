@@ -1,4 +1,5 @@
 import React from 'react'
+
 import ContentStep from '../ContentStep'
 import AsterikIcon from '../icons/AsterikIcon'
 
@@ -7,14 +8,17 @@ const ElectronContent = () => {
     <div>
       <h2 className="flex items-center gap-4">
         Electron
-        <div className="p-1 rounded-md bg-primary/10">
-          <img src="res://icons/electron.png" className="w-4 h-4" />
+        <div className="bg-primary/10 rounded-md p-1">
+          <img src="res://icons/electron.png" className="h-4 w-4" />
         </div>
       </h2>
-      <p>With the power of modern Chromium, Electron gives you an unopinionated blank slate to build your app.</p>
       <p>
-        Choose to integrate your favourite libraries and frameworks from the front-end ecosystem, or carve your own path
-        with bespoke HTML code.
+        With the power of modern Chromium, Electron gives you an unopinionated
+        blank slate to build your app.
+      </p>
+      <p>
+        Choose to integrate your favourite libraries and frameworks from the
+        front-end ecosystem, or carve your own path with bespoke HTML code.
       </p>
 
       <div className="welcome-content-steps">

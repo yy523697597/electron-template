@@ -1,5 +1,5 @@
+import { AnimatePresence, motion } from 'framer-motion'
 import { useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 
 const pathTypes = [
   { name: 'Electron' },
@@ -7,7 +7,7 @@ const pathTypes = [
   { name: 'Vite' },
   { name: 'Shadcn' },
   { name: 'Tailwind' },
-  { name: 'ERA' },
+  { name: 'ERA' }
 ]
 
 interface EraShapeIconProps {
@@ -16,7 +16,11 @@ interface EraShapeIconProps {
   [key: string]: any
 }
 
-const EraShape = ({ onPathHover, onPathReset, ...props }: EraShapeIconProps) => {
+const EraShape = ({
+  onPathHover,
+  onPathReset,
+  ...props
+}: EraShapeIconProps) => {
   const [hoveredPath, setHoveredPath] = useState('ERA')
   const timeoutRef = useRef<number | null>(null)
 
@@ -51,13 +55,19 @@ const EraShape = ({ onPathHover, onPathReset, ...props }: EraShapeIconProps) => 
           exit={{ opacity: 0 }}
           transition={{
             duration: 0.2,
-            ease: 'easeInOut',
+            ease: 'easeInOut'
           }}
         >
           {hoveredPath}
         </motion.span>
       </AnimatePresence>
-      <svg width="100%" height="100%" viewBox="0 0 195 197" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 195 197"
+        xmlns="http://www.w3.org/2000/svg"
+        {...props}
+      >
         <defs>
           <linearGradient id="viteGradient" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#68a9fd" stopOpacity="1" />

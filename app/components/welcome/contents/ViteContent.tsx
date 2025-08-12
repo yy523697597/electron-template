@@ -1,4 +1,5 @@
 import React from 'react'
+
 import ContentStep from '../ContentStep'
 import AsterikIcon from '../icons/AsterikIcon'
 
@@ -7,14 +8,18 @@ const ViteContent = () => {
     <div>
       <h2 className="flex items-center gap-4">
         Electron Vite
-        <div className="p-1 rounded-md bg-primary/10">
-          <img src="res://icons/vite.png" className="w-4 h-4" />
+        <div className="bg-primary/10 rounded-md p-1">
+          <img src="res://icons/vite.png" className="h-4 w-4" />
         </div>
       </h2>
-      <p>Combine Electron's desktop capabilities with Vite's lightning-fast development experience.</p>
       <p>
-        This powerful combination delivers exceptional developer experience with instant HMR, while allowing you to
-        build feature-rich desktop applications.
+        Combine Electron's desktop capabilities with Vite's lightning-fast
+        development experience.
+      </p>
+      <p>
+        This powerful combination delivers exceptional developer experience with
+        instant HMR, while allowing you to build feature-rich desktop
+        applications.
       </p>
 
       <div className="welcome-content-steps">
@@ -45,7 +50,11 @@ const ViteContent = () => {
 
       <p className="learn-more">
         Learn more about Electron Vite at{' '}
-        <a href="https://electron-vite.org/guide/" target="_blank" rel="noreferrer">
+        <a
+          href="https://electron-vite.org/guide/"
+          target="_blank"
+          rel="noreferrer"
+        >
           electron-vite.org
         </a>
       </p>

@@ -1,11 +1,12 @@
 {
-  "singleQuote": true,
-  "semi": false,
-  "printWidth": 120,
-  "trailingComma": "es5",
-  "tabWidth": 2,
   "endOfLine": "auto",
-  "proseWrap": "preserve",
-  "quoteProps": "as-needed",
-  "useTabs": false
+  "jsxSingleQuote": false,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "arrowParens": "avoid",
+  "trailingComma": "none",
+  "bracketSpacing": true,
+  "plugins": ["prettier-plugin-tailwindcss"]
 }

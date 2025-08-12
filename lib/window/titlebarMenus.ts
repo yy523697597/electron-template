@@ -6,9 +6,9 @@ export const menuItems: TitlebarMenu[] = [
     items: [
       {
         name: 'Exit',
-        action: 'window-close',
-      },
-    ],
+        action: 'window-close'
+      }
+    ]
   },
   {
     name: 'Edit',
@@ -16,44 +16,44 @@ export const menuItems: TitlebarMenu[] = [
       {
         name: 'Undo',
         action: 'web-undo',
-        shortcut: 'Ctrl+Z',
+        shortcut: 'Ctrl+Z'
       },
       {
         name: 'Redo',
         action: 'web-redo',
-        shortcut: 'Ctrl+Y',
+        shortcut: 'Ctrl+Y'
       },
       {
-        name: '---',
+        name: '---'
       },
       {
         name: 'Cut',
         action: 'web-cut',
-        shortcut: 'Ctrl+X',
+        shortcut: 'Ctrl+X'
       },
       {
         name: 'Copy',
         action: 'web-copy',
-        shortcut: 'Ctrl+C',
+        shortcut: 'Ctrl+C'
       },
       {
         name: 'Paste',
         action: 'web-paste',
-        shortcut: 'Ctrl+V',
+        shortcut: 'Ctrl+V'
       },
       {
         name: 'Delete',
-        action: 'web-delete',
+        action: 'web-delete'
       },
       {
-        name: '---',
+        name: '---'
       },
       {
         name: 'Select All',
         action: 'web-select-all',
-        shortcut: 'Ctrl+A',
-      },
-    ],
+        shortcut: 'Ctrl+A'
+      }
+    ]
   },
   {
     name: 'View',
@@ -61,45 +61,45 @@ export const menuItems: TitlebarMenu[] = [
       {
         name: 'Reload',
         action: 'web-reload',
-        shortcut: 'Ctrl+R',
+        shortcut: 'Ctrl+R'
       },
       {
         name: 'Force Reload',
         action: 'web-force-reload',
-        shortcut: 'Ctrl+Shift+R',
+        shortcut: 'Ctrl+Shift+R'
       },
       {
         name: 'Toggle Developer Tools',
         action: 'web-toggle-devtools',
-        shortcut: 'Ctrl+Shift+I',
+        shortcut: 'Ctrl+Shift+I'
       },
       {
-        name: '---',
+        name: '---'
       },
       {
         name: 'Actual Size',
         action: 'web-actual-size',
-        shortcut: 'Ctrl+0',
+        shortcut: 'Ctrl+0'
       },
       {
         name: 'Zoom In',
         action: 'web-zoom-in',
-        shortcut: 'Ctrl++',
+        shortcut: 'Ctrl++'
       },
       {
         name: 'Zoom Out',
         action: 'web-zoom-out',
-        shortcut: 'Ctrl+-',
+        shortcut: 'Ctrl+-'
       },
       {
-        name: '---',
+        name: '---'
       },
       {
         name: 'Toggle Fullscreen',
         action: 'web-toggle-fullscreen',
-        shortcut: 'F11',
-      },
-    ],
+        shortcut: 'F11'
+      }
+    ]
   },
   {
     name: 'Window',
@@ -110,27 +110,27 @@ export const menuItems: TitlebarMenu[] = [
         shortcut: 'Toggle',
         actionCallback: () => {
           document.documentElement.classList.toggle('dark')
-        },
+        }
       },
       {
-        name: '---',
+        name: '---'
       },
       {
         name: 'Maximize',
         action: 'window-maximize-toggle',
-        shortcut: 'Toggle',
+        shortcut: 'Toggle'
       },
       {
         name: 'Minimize',
         action: 'window-minimize',
-        shortcut: 'Ctrl+M',
+        shortcut: 'Ctrl+M'
       },
       {
         name: 'Close',
         action: 'window-close',
-        shortcut: 'Ctrl+W',
-      },
-    ],
+        shortcut: 'Ctrl+W'
+      }
+    ]
   },
   {
     name: 'Credits',
@@ -139,8 +139,8 @@ export const menuItems: TitlebarMenu[] = [
         name: 'Guasam',
         action: 'web-open-url',
         actionParams: ['https://github.com/guasam'],
-        shortcut: '@guasam',
-      },
-    ],
-  },
+        shortcut: '@guasam'
+      }
+    ]
+  }
 ]

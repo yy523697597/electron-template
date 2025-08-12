@@ -1,7 +1,7 @@
 const ContentStep = ({
   title,
   description,
-  icon: Icon,
+  icon: Icon
 }: {
   title: string
   description: string

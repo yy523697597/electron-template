@@ -1,4 +1,5 @@
 import React from 'react'
+
 import ContentStep from '../ContentStep'
 import AsterikIcon from '../icons/AsterikIcon'
 
@@ -7,15 +8,19 @@ const ShadContent = () => {
     <div>
       <h2 className="flex items-center gap-4">
         Shadcn UI
-        <div className="p-1 rounded-md bg-primary/10">
-          <img src="res://icons/shadcn.png" className="w-4 h-4" />
+        <div className="bg-primary/10 rounded-md p-1">
+          <img src="res://icons/shadcn.png" className="h-4 w-4" />
         </div>
       </h2>
-      <p>A collection of re-usable components built with Radix UI and Tailwind CSS.</p>
       <p>
-        Shadcn UI provides a set of accessible, customizable, and beautiful components that you can copy and paste into
-        your apps. It's not a component library, but a collection of re-usable components that you can copy and
-        customize.
+        A collection of re-usable components built with Radix UI and Tailwind
+        CSS.
+      </p>
+      <p>
+        Shadcn UI provides a set of accessible, customizable, and beautiful
+        components that you can copy and paste into your apps. It's not a
+        component library, but a collection of re-usable components that you can
+        copy and customize.
       </p>
       <div className="welcome-content-steps">
         <ContentStep

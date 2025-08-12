@@ -1,4 +1,5 @@
 import React from 'react'
+
 import ContentStep from '../ContentStep'
 import AsterikIcon from '../icons/AsterikIcon'
 
@@ -7,14 +8,18 @@ const ReactContent = () => {
     <div>
       <h2 className="flex items-center gap-4">
         React
-        <div className="p-1 rounded-md bg-primary/10">
-          <img src="res://icons/react.png" className="w-4 h-4" />
+        <div className="bg-primary/10 rounded-md p-1">
+          <img src="res://icons/react.png" className="h-4 w-4" />
         </div>
       </h2>
-      <p>React is a declarative, efficient, and flexible JavaScript library for building user interfaces.</p>
       <p>
-        It lets you build user interfaces out of individual pieces called components, creating reusable and maintainable
-        code for your applications.
+        React is a declarative, efficient, and flexible JavaScript library for
+        building user interfaces.
+      </p>
+      <p>
+        It lets you build user interfaces out of individual pieces called
+        components, creating reusable and maintainable code for your
+        applications.
       </p>
 
       <div className="welcome-content-steps">

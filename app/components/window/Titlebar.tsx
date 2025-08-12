@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
-import { useWindowContext } from './WindowContext'
+
 import { useTitlebarContext } from './TitlebarContext'
 import { TitlebarMenu } from './TitlebarMenu'
+import { useWindowContext } from './WindowContext'
 
 export const Titlebar = () => {
   const { title, icon, titleCentered, menuItems } = useWindowContext().titlebar
-  const { menusVisible, setMenusVisible, closeActiveMenu } = useTitlebarContext()
+  const { menusVisible, setMenusVisible, closeActiveMenu } =
+    useTitlebarContext()
   const wcontext = useWindowContext().window
 
   useEffect(() => {
@@ -28,7 +30,9 @@ export const Titlebar = () => {
   }, [menusVisible, closeActiveMenu, setMenusVisible, menuItems])
 
   return (
-    <div className={`window-titlebar ${wcontext?.platform ? `platform-${wcontext.platform}` : ''}`}>
+    <div
+      className={`window-titlebar ${wcontext?.platform ? `platform-${wcontext.platform}` : ''}`}
+    >
       {wcontext?.platform === 'win32' && (
         <div className="window-titlebar-icon">
           <img src={icon} />
@@ -57,14 +61,24 @@ const TitlebarControls = () => {
 
   return (
     <div className="window-titlebar-controls">
-      {wcontext?.minimizable && <TitlebarControlButton label="minimize" svgPath={minimizePath} />}
-      {wcontext?.maximizable && <TitlebarControlButton label="maximize" svgPath={maximizePath} />}
+      {wcontext?.minimizable && (
+        <TitlebarControlButton label="minimize" svgPath={minimizePath} />
+      )}
+      {wcontext?.maximizable && (
+        <TitlebarControlButton label="maximize" svgPath={maximizePath} />
+      )}
       <TitlebarControlButton label="close" svgPath={closePath} />
     </div>
   )
 }
 
-const TitlebarControlButton = ({ svgPath, label }: { svgPath: string; label: string }) => {
+const TitlebarControlButton = ({
+  svgPath,
+  label
+}: {
+  svgPath: string
+  label: string
+}) => {
   const handleAction = () => {
     switch (label) {
       case 'minimize':
@@ -82,7 +96,11 @@ const TitlebarControlButton = ({ svgPath, label }: { svgPath: string; label: str
   }
 
   return (
-    <div aria-label={label} className="titlebar-controlButton" onClick={handleAction}>
+    <div
+      aria-label={label}
+      className="titlebar-controlButton"
+      onClick={handleAction}
+    >
       <svg width="10" height="10">
         <path fill="currentColor" d={svgPath} />
       </svg>

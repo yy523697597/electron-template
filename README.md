@@ -113,7 +113,7 @@ The app uses a secure IPC (Inter-Process Communication) system to communicate be
 window.api.send('channel-name', ...args)
 
 // Renderer process (receive message from main)
-window.api.receive('channel-name', (data) => {
+window.api.receive('channel-name', data => {
   console.log(data)
 })
 

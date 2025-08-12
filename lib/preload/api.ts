@@ -12,7 +12,7 @@ const api = {
   },
   removeAllListeners: (channel: string) => {
     ipcRenderer.removeAllListeners(channel)
-  },
+  }
 }
 
 export default api

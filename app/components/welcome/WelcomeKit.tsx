@@ -1,14 +1,16 @@
+import './styles.css'
+
+import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import EraShape from './EraShape'
-import EraContent from './contents/EraContent'
+
+import { Badge } from '../ui/badge'
 import ElectronContent from './contents/ElectronContent'
+import EraContent from './contents/EraContent'
 import ReactContent from './contents/ReactContent'
-import ViteContent from './contents/ViteContent'
 import ShadContent from './contents/ShadContent'
 import TailwindContent from './contents/TailwindContent'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Badge } from '../ui/badge'
-import './styles.css'
+import ViteContent from './contents/ViteContent'
+import EraShape from './EraShape'
 
 export default function WelcomeKit() {
   const [activePath, setActivePath] = useState<number>(5)
@@ -42,7 +44,7 @@ export default function WelcomeKit() {
 
   return (
     <div className="welcome-content flex flex-col gap-5">
-      <div className="flex gap-5 items-center">
+      <div className="flex items-center gap-5">
         <AnimatePresence mode="wait">
           <motion.div
             key={'content-' + activePath}
@@ -52,7 +54,7 @@ export default function WelcomeKit() {
             exit={{ opacity: 0 }}
             transition={{
               duration: 0.2,
-              ease: 'easeInOut',
+              ease: 'easeInOut'
             }}
           >
             {content()}
@@ -60,7 +62,7 @@ export default function WelcomeKit() {
         </AnimatePresence>
         <EraShape onPathHover={handlePathHover} onPathReset={handlePathReset} />
       </div>
-      <div className="flex justify-center items-center gap-4 opacity-50 hover:opacity-80 transition-opacity">
+      <div className="flex items-center justify-center gap-4 opacity-50 transition-opacity hover:opacity-80">
         <DarkModeToggle />
       </div>
     </div>
@@ -80,7 +82,7 @@ const DarkModeToggle = () => {
   }
 
   return (
-    <div className="flex justify-center items-center gap-2 text-sm cursor-pointer">
+    <div className="flex cursor-pointer items-center justify-center gap-2 text-sm">
       <Badge variant="secondary" onClick={toggleDarkMode}>
         {isDarkMode ? 'Dark Mode' : 'Light Mode'}
       </Badge>

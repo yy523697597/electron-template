@@ -1,7 +1,15 @@
-import eslint from '@eslint/js';
-import tseslint from 'typescript-eslint';
-import reactPlugin from 'eslint-plugin-react';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import eslint from '@eslint/js'
+import tseslint from 'typescript-eslint'
+import reactPlugin from 'eslint-plugin-react'
+import reactHooksPlugin from 'eslint-plugin-react-hooks'
+import pluginQuery from '@tanstack/eslint-plugin-query'
+import lodashPlugin from 'eslint-plugin-lodash'
+import simpleImportSort from 'eslint-plugin-simple-import-sort'
+import tailwind from 'eslint-plugin-tailwindcss'
+
+const lodashConfig = lodashPlugin.configs.recommended
+// Compatibility with Flat configs
+lodashConfig.plugins = { lodash: lodashPlugin }
 
 export default [
   {
@@ -15,8 +23,40 @@ export default [
       '.gitignore',
       '.eslintignore',
       '.eslintrc',
-      '.prettierrc'
+      '.prettierrc',
+      './lint-staged.config.js'
     ]
+  },
+  {
+    plugins: {
+      'simple-import-sort': simpleImportSort
+    },
+    rules: {
+      'simple-import-sort/imports': 'error',
+      'simple-import-sort/exports': 'error'
+    }
+  },
+  {
+    plugins: {
+      '@tanstack/query': pluginQuery
+    },
+    rules: {
+      '@tanstack/query/exhaustive-deps': 'error'
+    }
+  },
+  ...tailwind.configs['flat/recommended'],
+  {
+    rules: {
+      'tailwindcss/no-custom-classname': 'off'
+    }
+  },
+  lodashConfig,
+  {
+    rules: {
+      'lodash/import-scope': [2, 'member'],
+      'lodash/prefer-lodash-method': 'warn',
+      'lodash/path-style': [2, 'as-needed']
+    }
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
@@ -24,7 +64,7 @@ export default [
     files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
       react: reactPlugin,
-      'react-hooks': reactHooksPlugin,
+      'react-hooks': reactHooksPlugin
     },
     languageOptions: {
       ecmaVersion: 'latest',
@@ -74,19 +114,25 @@ export default [
       'react-hooks/exhaustive-deps': 'warn',
 
       // TypeScript specific rules
-      '@typescript-eslint/no-unused-vars': ['warn', {
-        'argsIgnorePattern': '^_',
-        'varsIgnorePattern': '^_'
-      }],
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_'
+        }
+      ],
 
       // General rules
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       '@typescript-eslint/no-explicit-any': 'off',
 
       // Global modification rules
-      'no-global-assign': ['error', {
-        exceptions: ['console', 'localStorage', 'sessionStorage']
-      }]
+      'no-global-assign': [
+        'error',
+        {
+          exceptions: ['console', 'localStorage', 'sessionStorage']
+        }
+      ]
     }
   },
   // Add specific configuration for preload files
@@ -99,5 +145,5 @@ export default [
         window: 'readonly'
       }
     }
-  },
-];
+  }
+]
